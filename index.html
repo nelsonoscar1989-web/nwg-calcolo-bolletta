@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>NWG – Calcolo Bolletta</title>
+  <meta name="theme-color" content="#0B6623">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js");
+    }
+  </script>
+</head>
+
+
+<body>
+  <h1>NWG – Calcolo Bolletta</h1>
+
+  <div class="box">
+
+    <!-- Mesi PUN -->
+    <label>Mese 1 (PUN)</label>
+    <select id="mese1"></select>
+
+    <label>Mese 2 (PUN)</label>
+    <select id="mese2"></select>
+
+    <!-- Consumo -->
+    <label>Consumo fatturato (kWh)</label>
+    <input id="consumo" type="number" step="0.01">
+
+    <!-- Segnalazioni dirette -->
+    <label>Segnalazioni dirette</label>
+    <input id="dirette" type="number" min="0" max="100" value="0">
+
+    <!-- Risultato bolletta -->
+    <label>Bolletta NWG (€)</label>
+    <input id="bolletta_nwg" type="text" readonly>
+
+    <!-- Pulsante -->
+    <button onclick="calcola()">CALCOLA</button>
+
+    <!-- Output dettagliato -->
+    <label>Dettaglio calcolo</label>
+    <textarea id="output" rows="12"></textarea>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
